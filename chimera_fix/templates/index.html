@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi CTI Agent</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    
+</head>
+<body>
+    <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-content">
+        <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.11/dist/dotlottie-wc.js" type="module"></script>
+        
+        <dotlottie-wc
+            src="https://lottie.host/ac385239-0032-421a-aa45-70eadb63109b/4Ymkts3Vyt.lottie"
+            style="width: 200px; height: 200px"
+            autoplay
+            loop>
+        </dotlottie-wc>
+        
+        <p class="loading-text">Processing, please wait...</p>
+    </div>
+    </div>
+
+    <nav class="sidebar">
+        <div class="sidebar-top">
+            <div class="sidebar-header">
+                <p style="font-size: 12px">Search your IoC score with one simple click</p>
+            </div>
+            <ul class="nav-links">
+                <li>
+                    <a href="{{ url_for('home') }}" class="active">
+                        <iconify-icon icon="material-symbols:home-outline-rounded"></iconify-icon>     
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('bulk') }}">
+                        <iconify-icon icon="ix:document-bulk"></iconify-icon>     
+                        <span>Bulk search</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="chimera-logo">
+           <img src="{{ url_for('static', filename='images/logo.png') }}" 
+           alt="Chimera Logo" 
+           class="chimera-logo-img">
+        </div>
+    </nav>
+
+    <main class="container">
+
+         <section class="search-section">
+            <div class="search-container">
+                <iconify-icon class="search-icon" icon="mingcute:search-fill"></iconify-icon>
+                <input type="text" id="hash-input" placeholder="Search IoC Reputation (Hash, IP, Domain)" class="search-bar">
+            </div>
+            <input type="text" id="filename-input" placeholder="add description (optional) and press Enter" class="search-bar">
+        </section>
+
+        <div class="warning-card">
+            <svg class="warning-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <p class="warning-text">
+                This version using free API's please use wisely to scan your Indicator of Compromise score
+            </p>
+        </div>
+
+
+
+        <!-- 🔥 WRAPPER KIRI-KANAN MULAI DI SINI -->
+        <div class="right-panel-wrapper">
+
+            <!-- PANEL API USAGE (kiri) -->
+            <div class="api-usage-card">
+                <div class="api-chart" id="apiChart"></div>
+
+                <p style="font-size: 14px; color:white;">
+                    🔥 API Usage / Day — <span id="api-count">300</span> calls this week
+                </p>
+
+               <div style="display: flex; gap: 15px; margin-top: 10px;">
+                    <a href="https://www.virustotal.com/gui/home/upload" target="_blank" class="cti-card-2" style="text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center;">VirusTotal</a>
+                    
+                    <a href="https://www.ctx.io/" target="_blank" class="cti-card-2" style="text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center;">CTX</a>
+                    
+                    <a href="https://otx.alienvault.com/" target="_blank" class="cti-card-2" style="text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center;">LevelBlue</a>
+                    
+                    <a href="https://www.abuseipdb.com/" target="_blank" class="cti-card-2" style="text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center;">IP Abuse</a>
+                </div>
+            </div>
+
+
+            <!-- PANEL CTI CARD (kanan) — HTML ASLI TETAP -->
+            <div id="cti-card-container">
+
+                <div class="cti-card" id="card-virustotal">
+                    <div class="progress-circle" style="--progress-percent: 0%">
+                        <span class="progress-text">
+                            0 <span class="progress-total">/ 0</span>
+                        </span>
+                    </div>
+                    <div class="cti-logo">
+                        <iconify-icon icon="simple-icons:virustotal" style="color: #007bff;"></iconify-icon>
+                        <span>VirusTotal</span>
+                    </div>
+                </div>
+
+                <div class="cti-card" id="card-ctx">
+                    <div class="card-content-simple">
+                        <img src="/static/images/biohazard.png" alt="Status" class="card-icon default">
+                        <span class="card-text-status">N/A</span>
+                    </div>
+                    <div class="cti-logo">
+                        <span>CTX</span>
+                    </div>
+                </div>
+
+                <div class="cti-card" id="card-levelblue">
+                    <div class="card-content-simple">
+                        <div class="pulse-circle">
+                            <span class="pulse-text">0</span>
+                            <span class="pulse-label">pulses</span>
+                        </div>
+                    </div>
+                    <div class="cti-logo">
+                        <iconify-icon icon="simple-icons:alienware" style="color: #00bfff;"></iconify-icon>
+                        <span>OTX Pulses</span>
+                    </div>
+                </div>
+
+                <div class="cti-card" id="card-abuseipdb">
+                    <div class="card-content-simple">
+                        <span class="card-text-risk">N/A</span>
+                        <span class="card-text-label">Score</span>
+                    </div>
+                    <div class="cti-logo">
+                        <iconify-icon icon="mdi:redhat" style="color: #740000;"></iconify-icon>
+                        <span>AbuseIPDB</span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="api-wrapper">
+
+                <img src="{{ url_for('static', filename='images/side_img_banner.svg') }}"
+                    class="chimera-floating"
+                    alt="chimera">
+
+                <div class="api-left">
+
+                    <div class="title-row">
+                        
+                        <h2>API KEY<br>MANAGEMENT</h2>
+                        
+                    </div>
+                            
+                    <p>insert your API key to use our feature</p>
+                </div>
+
+                <div class="api-right">
+                    <div class="field">
+                        <label>Virus Total</label>
+                        <div class="double-input">
+                            <input type="text" id="vt_key1" placeholder="API Key #1">
+                            <input type="text" id="vt_key2" placeholder="API Key #2">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>CTX</label>
+                        <input type="text" id="ctx_key"placeholder="API Key">
+                    </div>
+
+                    <div class="field">
+                        <label>OTX</label>
+                        <input type="text" id="otx_key" placeholder="API Key">
+                    </div>
+
+                    <div class="field">
+                        <label>IP ABUSE</label>
+                        <input type="text" id="abuse_key" placeholder="API Key">
+                    </div>
+
+                    <button class="save-btn" id="save-api-btn">Save</button>
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <section class="result-section">
+            <h2 class="header2">Flash Report Template</h2>
+            <div class="template-controls"></div>
+
+            <div class="result-box">
+                <button id="copy-button" class="copy-btn">
+                    <i class="far fa-copy"></i> Copy
+                </button>
+                <pre id="result-content">* Results will be displayed here after searching...</pre>
+            </div>
+        </section>
+
+    </main>
+
+    
+    <div id="add-template-overlay" class="dialog-overlay">
+        <div id="add-template-box" class="dialog-box">
+            <h3>Create New Template</h3>
+            <p class="template-instructions">
+                Gunakan placeholder <code>&#123;&#123;hasil_cti&#125;&#125;</code> untuk menyisipkan hasil pemindaian.
+                <br>
+                Placeholder lain yang tersedia: <code>&#123;&#123;ioc_value&#125;&#125;</code>, <code>&#123;&#123;filename&#125;&#125;</code>, <code>&#123;&#123;date&#125;&#125;</code>, <code>&#123;&#123;time&#125;&#125;</code>
+            </p>
+            <input type="text" id="template-name-input" placeholder="Enter Template Name (e.g., EDR Report)">
+            <textarea id="template-content-input" placeholder="Paste or write your template content here..."></textarea>
+            <div class="dialog-buttons">
+                <button id="save-template-btn">Save Template</button>
+                <button id="cancel-template-btn" class="cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="dialog-overlay" class="dialog-overlay">
+        <div id="dialog-box" class="dialog-box">
+            <p id="dialog-message"></p>
+            <button id="dialog-close-btn">OK</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

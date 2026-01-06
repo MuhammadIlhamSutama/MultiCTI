@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Search - Multi CTI Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-top">
+            <div class="sidebar-header">
+                <p style="font-size: 12px">Search your IoC score with one simple click</p>
+            </div>
+            <ul class="nav-links">
+                <li>
+                    <a href="{{ url_for('home') }}">
+                        <iconify-icon icon="material-symbols:home-outline-rounded"></iconify-icon>     
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('bulk') }}" class="active">
+                        <iconify-icon icon="ix:document-bulk"></iconify-icon>     
+                        <span>Bulk search</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="chimera-logo">
+           <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Chimera Logo" class="chimera-logo-img">
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="warning-card">
+            <svg class="warning-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <p class="warning-text">
+                This version using free API's please use wisely to scan your Indicator of Compromise score
+            </p>
+        </div>
+
+        <div class="excel-wrapper">
+           <div class="excel-header-bar">
+            <span class="excel-title">Bulk IoC Scanner</span>
+            <div class="action-buttons">
+                <button id="clear-data-btn" class="clear-btn" title="Reset Table">
+                    <iconify-icon icon="mdi:trash-can-outline"></iconify-icon> Clear
+                </button>
+
+                <button id="copy-excel-btn" class="copy-excel-btn" title="Copy table to Clipboard">
+                    <iconify-icon icon="mdi:microsoft-excel"></iconify-icon> Copy to Excel
+                </button>
+                
+                <button class="scan-btn" id="scan-all-btn">
+                    <span class="loader"></span>
+                    <iconify-icon icon="mdi:radar"></iconify-icon>
+                    <span>Scan All</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="table-scroll-area">
+            <table class="cti-excel-table" id="iocTable">
+                <thead>
+                    <tr class="excel-letters">
+                        <th class="row-idx-header"></th>
+                        <th>A</th> <th>B</th> <th>C</th> <th>D</th> <th>E</th>
+                    </tr>
+                    <tr class="excel-labels">
+                        <th class="row-idx-header"></th>
+                        <th style="text-align: left; padding-left: 15px;">Indicator Of Compromise</th>
+                        
+                        <th data-col="vt">VirusTotal</th>
+                        <th data-col="ipa">AbuseIPDB</th>
+                        <th data-col="ctx">CTX</th>
+                        <th data-col="otx">OTX</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='bulk_script.js') }}"></script>
+</body>
+</html>

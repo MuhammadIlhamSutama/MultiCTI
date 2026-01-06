@@ -1,0 +1,1135 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+/* ----------------------------------------------------------
+   GLOBAL RESET
+----------------------------------------------------------- */
+/* Penting agar padding tidak membuat elemen melebar melebihi 100% di mobile */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Warna tema gelap & Style Dasar */
+body {
+    margin: 0;
+    padding: 0;
+    background: #eceffd;
+    font-family: "Inter", sans-serif;
+    color: #1b2559;
+}
+
+main.container {
+    margin-left: 250px;
+    padding: 30px;
+    transition: all 0.3s ease; /* Animasi halus saat resize */
+}
+
+/* ----------------------------------------------------------
+   SIDEBAR
+----------------------------------------------------------- */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #ffffff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px 20px;
+    box-shadow: 8px 0 20px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 0 20px 20px 0;
+    z-index: 1000; /* Agar sidebar selalu di atas */
+}
+
+.sidebar-header {
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #3d4a85;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links li {
+    margin-bottom: 15px;
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-weight: 500;
+    color: #1b2559;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: #eef3ff;
+    color: #3751ff;
+}
+
+.chimera-logo-img {
+    width: 70%;
+    opacity: 0.85;
+}
+
+/* ----------------------------------------------------------
+   WARNING CARD
+----------------------------------------------------------- */
+.warning-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffb74d;
+    padding: 15px;
+    border-radius: 14px;
+    color: #fff;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 14px rgba(255,170,60,0.4);
+}
+
+/* ----------------------------------------------------------
+   SEARCH BAR
+----------------------------------------------------------- */
+.search-section {
+   display: flex;              /* Membuat isinya sejajar ke samping */
+    align-items: center;        /* Rata tengah secara vertikal */
+    gap: 15px;                  /* Jarak antar input */
+    background:#ffffff;        /* Warna latar putih */
+    padding: 10px 15px;         /* Ruang di dalam kotak putih */
+    border-radius: 50px;        /* Membuat sudut sangat bulat (Kapsul) */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05); /* Bayangan halus */
+    width: fit-content;         /* Lebar menyesuaikan isi, tidak full layar */
+    margin-bottom: 30px;        /* Jarak ke bawah */
+    
+    /* Opsional: Agar search bar ada di kanan layar (jika H2 ada di kiri) */
+    margin-left: auto;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background: #dde5fa;        /* Warna abu-abu muda */
+    padding: 8px 20px;
+    border-radius: 30px;        /* Sudut bulat */
+    box-shadow: none;           /* Hapus bayangan lama */
+    margin-bottom: 0;           /* Hapus margin bawah lama */
+    width: 400px;               /* Panjang fix untuk search IoC */
+    transition: 0.3s;
+}
+.search-container:focus-within {
+    background: #ffffff;
+    box-shadow: 0 0 0 2px #4c6fff; /* Garis biru saat aktif */
+}
+
+.search-bar {
+ border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #1b2559;
+    width: 100%;
+    margin: 0;
+    font-family: "Inter", sans-serif;
+}
+
+.template-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 10px 0;
+    /* TAMBAHKAN INI */
+    align-items: center; 
+}
+
+.template-btn-container {
+    position: relative; /* Penting agar tombol delete bisa menempel di pojok */
+    display: inline-flex;
+    align-items: center;
+}
+
+/* 2. Tombol Utama Template */
+.template-btn {
+    background: #b8860b; 
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: none;   
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: 0.25s ease;
+    box-shadow: 0 4px 7px rgba(0,0,0,0.15);
+}
+
+/* Beri padding kanan lebih besar jika tombol bisa dihapus agar teks tidak tertutup 'X' */
+.template-btn-container:has(.delete-template-btn) .template-btn {
+    padding-right: 35px; 
+}
+
+.template-btn-container:hover {
+   background-color: transparent;
+    transform: translateY(-2px);
+}
+
+/* 3. Tombol Delete (X) */
+.delete-template-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%); /* Menengah secara vertikal */
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+
+
+
+
+
+.template-btn:active {
+    transform: scale(0.97);
+}
+/* Gabungkan dengan style tombol umum agar ukurannya sama */
+.template-btn-container .add-template-btn {
+    background-color: #a47809;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: 0.25s ease;
+    box-shadow: 0 4px 7px rgba(0,0,0,0.15);
+
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px; 
+    height: 42px; 
+}
+
+
+.add-template-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ----------------------------------------------------------
+   CTI CARDS (VirusTotal, CTX, etc)
+----------------------------------------------------------- */
+#cti-card-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 kolom */
+    gap: 25px; 
+    max-width: 550px; 
+    margin-left: 20px; 
+}
+
+.cti-card {
+    background: #ffffff;
+    width: 250px;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: 0.25s;
+    cursor: pointer;
+    /* Agar responsif, width fix diganti max-width nanti di media query */
+}
+
+.cti-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.08);
+}
+
+/* Progress Circle */
+.progress-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin: auto;
+    background: linear-gradient(135deg, #6d83ff, #8b54ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-weight: bold;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.15);
+}
+
+/* OTX */
+.pulse-circle {
+    width: 80px; 
+    height: 80px; 
+    border-width: 4px; 
+    border-style: solid;
+    background: white;
+    border-color: #00b3ff; 
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+.pulse-text {
+    font-size: 2.0em; 
+    font-weight: bold;
+    color: #00b3ff;
+    line-height: 1.1;
+}
+.pulse-label {
+    font-size: 0.9em; 
+    color: #00b3ff;
+}
+
+/* Untuk Card "High Risk" (IBM) */
+.card-text-risk {
+    font-size: 2.0em; 
+    font-weight: bold;
+    line-height: 1.1;
+    color: #a0a0a0; 
+}
+.card-text-risk.high { color: #ff4d4d; } 
+.card-text-risk.medium { color: #f0ad4e; } 
+.card-text-risk.low { color: #5cb85c; } 
+
+.card-text-label {
+    font-size: 0.9em; 
+    color: #a0a0a0;
+}
+
+.cti-card.card-disabled {
+    opacity: 0.35;
+    background-color: #3a3a3a; 
+    position: relative;
+}
+
+.cti-card.card-disabled::before {
+    content: 'DISABLED';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    z-index: 10;
+}
+
+/* CTX */
+.card-content-simple {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;    
+    justify-content: center;
+    min-height: 100px;      
+}
+.card-icon {
+    width: 50px; 
+    height: 50px; 
+    margin-bottom: 10px;
+    margin:auto;
+    filter: invert(30%) sepia(100%) saturate(5000%) hue-rotate(345deg) brightness(1.1);
+}
+
+.card-icon.default {
+    filter: invert(50%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(1.0);
+    opacity: 0.5;
+}
+.card-icon.malicious {
+    filter: invert(30%) sepia(100%) saturate(5000%) hue-rotate(345deg) brightness(1.1);
+    opacity: 1;
+}
+.card-icon.benign {
+    filter: invert(60%) sepia(50%) saturate(1000%) hue-rotate(80deg) brightness(1.0);
+    opacity: 0.8;
+}
+.card-text-status.malicious {
+    color: #ff4d4d; 
+}
+.card-text-status.benign {
+    color: #5cb85c; 
+}
+.card-text-risk.n\/a {
+    color: #a0a0a0;
+}
+
+
+/* ----------------------------------------------------------
+   RESULT SECTION
+----------------------------------------------------------- */
+.header2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 25px 0 15px;
+}
+
+.result-box {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    position: relative;
+}
+
+.copy-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #4c6fff;
+    border: none;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.copy-btn:hover {
+    background: #3b57db;
+}
+
+pre#result-content {
+    white-space: pre-wrap;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #1c1e2b;
+    overflow-x: auto; /* Agar code tidak keluar box di mobile */
+}
+
+/* ----------------------------------------------------------
+   DIALOGS
+----------------------------------------------------------- */
+.dialog-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.dialog-box {
+    background: #ffffff;
+    padding: 25px;
+    width: 450px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.dialog-buttons button {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.template-instructions {
+    font-size: 14px;
+    color: #757474;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.template-instructions code {
+    background-color: #67676732;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#add-template-box input[type="text"],
+#add-template-box textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    background-color: #ffffff;
+    border: 1px solid #555;
+    color: #171717;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+#add-template-box textarea {
+    min-height: 200px;
+    resize: vertical;
+}
+
+.cancel-btn {
+    background: #d3d3d3;
+}
+
+#save-template-btn {
+    background: #4c6fff;
+    color: #fff;
+}
+
+/* ----------------------------------------------------------
+   CTI LOGO
+----------------------------------------------------------- */
+.cti-logo {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #6c7ac9;
+    font-weight: 600;
+}
+
+/* CSS KHUSUS UNTUK TABEL BULK SEARCH */
+.excel-wrapper {
+    margin-top: 30px;
+    background-color: #252526; 
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    border-top: 4px solid #8a2be2; 
+}
+
+.excel-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: #333333;
+    border-bottom: 1px solid #444;
+    flex-wrap: wrap; /* Tombol turun ke bawah di mobile */
+    gap: 10px;
+}
+
+.excel-title {
+    font-size: 0.9rem;
+    color: #888;
+    font-weight: 500;
+}
+
+.scan-btn {
+    background: #8a2be2; 
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.3s;
+}
+.scan-btn:hover {
+    background: #7b1fa2;
+}
+.scan-btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+
+/* CSS untuk scrolling tabel & sticky header */
+.table-container {
+    overflow-x: auto;
+    max-height: 60vh; 
+    overflow-y: auto;
+    position: relative; 
+}
+
+.cti-excel-table thead th {
+    position: -webkit-sticky; 
+    position: sticky;
+    z-index: 1;
+}
+
+.cti-excel-table thead .excel-letters th {
+    top: 0; 
+    background-color: #333; 
+}
+
+.cti-excel-table thead .excel-labels th {
+    top: 37px; 
+    background-color: #2d2d2d;
+}
+
+.cti-excel-table thead .row-idx-header {
+    z-index: 2;
+}
+
+.scan-btn .loader {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    display: none; 
+}
+.scan-btn.loading .loader {
+    display: block;
+}
+.scan-btn.loading iconify-icon {
+    display: none;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.cti-excel-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #d4d4d4;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 14px;
+    min-width: 600px; /* Memaksa scroll horizontal di mobile */
+}
+
+.cti-excel-table th {
+    background-color: #2d2d2d;
+    border: 1px solid #3e3e3e;
+    padding: 8px;
+    font-weight: normal;
+    color: #999;
+}
+
+.excel-letters th {
+    text-align: center;
+    font-size: 12px;
+    background-color: #333;
+}
+
+.excel-labels th {
+    text-align: center;
+    font-weight: bold;
+    color: #eee;
+    border-bottom: 2px solid #555;
+}
+.excel-labels th:first-child {
+    text-align: left;
+    padding-left: 15px;
+}
+
+.row-idx-header, .row-idx {
+    width: 40px;
+    text-align: center !important;
+    background-color: #333;
+    color: #777;
+    font-size: 12px;
+    user-select: none;
+}
+
+.cti-excel-table td {
+    border: 1px solid #3e3e3e;
+    padding: 0; 
+    height: 35px;
+    vertical-align: middle;
+}
+
+.input-cell {
+    background-color: #1e1e1e;
+}
+
+.ioc-input {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 0 10px;
+    font-family: inherit;
+    outline: none;
+    display: block;
+}
+.ioc-input:focus {
+    background-color: #2a2a2a; 
+    box-shadow: inset 0 0 0 1px #8a2be2;
+}
+
+.result-cell {
+    padding: 0 10px;
+    color: #aaa;
+    text-align: center;
+    font-size: 13px;
+}
+
+.result-cell.malicious {
+    color: #ff6b6b;
+    font-weight: bold;
+}
+.result-cell.suspicious {
+    color: #ffa500;
+    font-weight: bold;
+}
+.result-cell.clean {
+    color: #2ecc71;
+}
+.result-cell.error {
+    color: #888;
+    font-style: italic;
+}
+
+/* --- Action Buttons Container --- */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.clear-btn {
+    background-color: #dc3545; 
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.3s;
+}
+
+.clear-btn:hover {
+    background-color: #c82333;
+}
+
+.copy-excel-btn {
+    background-color: #217346; 
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.copy-excel-btn:hover {
+    background-color: #155b34; 
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.copy-excel-btn:active {
+    transform: translateY(0);
+}
+
+.table-scroll-area {
+    max-height: 70vh; 
+    overflow-y: auto;
+    border-bottom: 1px solid #444; 
+}
+
+.cti-excel-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10; 
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5); 
+}
+
+.cti-excel-table thead .excel-letters th {
+    top: 0;
+    border-bottom: none;
+}
+
+.table-scroll-area::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.table-scroll-area::-webkit-scrollbar-track {
+    background: #1a1a1a; 
+}
+
+.table-scroll-area::-webkit-scrollbar-thumb {
+    background-color: #444; 
+    border-radius: 5px;
+    border: 2px solid #1a1a1a;
+}
+
+.table-scroll-area::-webkit-scrollbar-thumb:hover {
+    background-color: #666; 
+}
+
+.custom-stop-btn {
+    background-color: rgba(220, 53, 69, 0.1); 
+    color: #ff6b6b; 
+    border: 1px solid #ff6b6b;
+    padding: 8px 18px;
+    border-radius: 20px; 
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-left: 10px; 
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+.custom-stop-btn:hover {
+    background-color: #dc3545; 
+    color: white;
+    box-shadow: 0 0 12px rgba(220, 53, 69, 0.6); 
+    border-color: #dc3545;
+    transform: translateY(-1px);
+}
+
+.custom-stop-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.custom-stop-btn iconify-icon {
+    font-size: 1.1rem;
+}
+
+.right-panel-wrapper {
+    display: flex;
+    gap: 40px;
+    margin-top: 25px;
+    align-items: flex-start;
+}
+
+/* ===========================
+   API USAGE CARD
+   =========================== */
+.api-usage-card {
+    background: linear-gradient(135deg, #6d83ff, #8b54ff);
+    color: white;
+    padding: 25px;
+    border-radius: 20px;
+    min-width: auto; /* Default desktop */
+    box-shadow: 0 8px 20px rgba(28, 119, 231, 0.2);
+}
+
+.api-chart {
+    height: 240px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.api-bar {
+    width: 18px;
+    background: white;
+    border-radius: 5px;
+    opacity: 0.85;
+    transition: 0.3s;
+}
+
+.api-bar:hover {
+    opacity: 1;
+}
+
+.cti-card-2 {
+    border-radius: 10px;
+    border: none;
+    padding: 10px;
+    width: 100px;
+    background: linear-gradient(135deg, #3755ff, #7b3ffa);
+    color: white;
+}
+
+.cti-card-2:hover {
+    border-radius: 10px;
+    border: none;
+    padding: 10px;
+    width: 100px;
+    animation: ease-in 20s;
+    transform: translateY(-2px);
+}
+
+/* ===========================
+   env CARD
+   =========================== */
+
+.api-wrapper {
+    position: relative;
+    width: 100%;
+    padding: 40px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: linear-gradient(90deg, #e06482, #8268e6);
+    color: white;
+    overflow: hidden;
+}
+
+.api-left {
+    width: 40%;
+}
+
+/* TEXT + LOGO IN ONE ROW */
+.title-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+
+/* RIGHT SIDE */
+.api-right {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    z-index: 2;
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.field label {
+    width: 25%;
+}
+
+/* SINGLE INPUT */
+.field input {
+    width: 90%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+/* SPECIAL 2 INPUTS FOR VT */
+.double-input {
+    display: flex;
+    gap: 10px;
+    width: 90%;
+}
+
+.double-input input {
+    width: 50%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+}
+
+.save-btn {
+    margin-top: 10px;
+    margin-left: auto;
+    padding: 12px 25px;
+    width: 100px;
+    border-radius: 10px;
+    border: none;
+    color: #2e7420;
+    background: #3bf397;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+   
+.env-card {
+    background: linear-gradient(135deg, #FF7A7A, #7B6DFF);
+    color: white;
+    padding: 12px;
+    border-radius: 20px;
+    min-height: 29dvh;
+    min-width: 50%; /* Default desktop */
+    box-shadow: 0 8px 20px rgba(28, 119, 231, 0.2);
+}
+
+.title-row {
+    font-size: x-large;
+}
+
+.api-left {
+    justify-content: center;
+}
+
+/* FLOATING BACKGROUND LOGO */
+.chimera-floating {
+    position: absolute;
+    left: -70px;
+    top: 50%;
+    width: 220px;
+    opacity: 0.23;
+    transform: translateY(-50%);
+    animation: float 4s ease-in-out infinite;
+    pointer-events: none; /* supaya tidak ganggu klik */
+    z-index: 1;
+}
+
+/* UP-DOWN LOOP */
+@keyframes float {
+    0%   { transform: translateY(-50%) translateY(0); }
+    50%  { transform: translateY(-50%) translateY(-20px); }
+    100% { transform: translateY(-50%) translateY(0); }
+}
+
+/* ==========================================================================
+   RESPONSIVE (MOBILE/TABLET) ADJUSTMENTS
+   ========================================================================== */
+
+@media screen and (max-width: 992px) {
+    /* Pastikan wrapper menggunakan flex-direction column */
+    .right-panel-wrapper {
+        display: flex;
+        flex-direction: column; 
+        gap: 30px;
+    }
+
+    /* PENTING: Mengatur urutan elemen */
+    
+    /* 1. Statistik (Usage) tetap di atas atau sesuaikan */
+    .api-usage-card {
+        order: 1; 
+    }
+
+    /* 2. CTI Cards (Grid 2x2 atau 1x1) pindah ke tengah */
+    #cti-card-container {
+        order: 2;
+        margin-left: 0;
+        width: 100%;
+    }
+
+    /* 3. API Management (Kotak Merah Anda) pindah ke PALING BAWAH */
+    .api-wrapper {
+        order: 3; /* Ini yang membuatnya pindah ke bawah semua kartu */
+        width: 100%;
+        flex-direction: column; /* Isi formulirnya juga menumpuk ke bawah */
+        padding: 25px; /* Sedikit lebih kecil di mobile */
+    }
+
+    /* Sesuaikan isi formulir agar lega ke bawah */
+    .api-left, .api-right {
+        width: 100%;
+    }
+    
+    .field {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .field label {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .field input, .double-input {
+        width: 100% !important;
+    }
+}
+
+/* Khusus Layar HP Kecil (< 576px) */
+@media screen and (max-width: 576px) {
+    .sidebar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        align-items: stretch; /* Tombol memenuhi lebar */
+    }
+    
+    .nav-links a {
+        justify-content: flex-start;
+    }
+
+    .template-controls {
+        padding-bottom: 15px; /* Scrollbar space */
+    }
+
+    .action-buttons {
+        flex-wrap: wrap; /* Tombol scan/stop turun jika sempit */
+    }
+    
+    .excel-header-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.loading-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gunakan warna yang lebih pekat agar animasi menonjol */
+    background: rgba(10, 15, 28, 0.95); 
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    /* Hilangkan backdrop-filter jika terasa burik, atau kecilkan nilainya */
+    backdrop-filter: blur(3px); 
+    /* Tambahkan ini untuk smoothing rendering di browser */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Tambahkan gaya khusus untuk animasi agar tajam */
+dotlottie-wc {
+    filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.5)); /* Efek glowing tipis */
+    image-rendering: crisp-edges/* Paksa kontras tajam */
+}
+
+.loading-content {
+    text-align: center;
+    color: white;
+}
+
+.loading-text {
+    margin-top: -20px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
